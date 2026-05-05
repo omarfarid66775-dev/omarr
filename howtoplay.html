@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omar's Academy | Training Center</title>
+    <style>
+        :root {
+            --purple: #bc13fe; --blue: #00f3ff; --gold: #ffcc00; --danger: #ff3e3e;
+            --glass: rgba(255, 255, 255, 0.03); --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0; background: #05060a; color: white;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex; flex-direction: column; align-items: center; overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at 20% 30%, rgba(188, 19, 254, 0.15), transparent),
+                        radial-gradient(circle at 80% 70%, rgba(0, 243, 255, 0.1), transparent);
+            z-index: -1;
+        }
+
+        .translate-btn {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            padding: 10px 20px; background: var(--purple); border: none;
+            color: white; border-radius: 50px; cursor: pointer; font-weight: bold;
+            box-shadow: 0 0 15px var(--purple); transition: 0.3s;
+        }
+        .translate-btn:hover { transform: scale(1.1); background: white; color: var(--purple); }
+
+        .content-wrapper { width: 90%; max-width: 950px; padding: 60px 0; text-align: center; }
+        .main-title { font-size: 3.5rem; font-weight: 900; background: linear-gradient(to right, #fff, var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .subtitle { color: rgba(255,255,255,0.5); letter-spacing: 5px; font-size: 0.8rem; margin-bottom: 50px; }
+
+        .core-guide, .details-panel { background: var(--glass); border: 1px solid var(--border); border-radius: 30px; padding: 40px; margin-bottom: 40px; backdrop-filter: blur(20px); text-align: left; }
+        .details-panel { display: none; animation: fadeIn 0.5s ease; }
+        .details-panel.active { display: block; }
+
+        .visual-container { display: flex; align-items: center; justify-content: center; gap: 40px; margin: 30px 0; flex-wrap: wrap; }
+        .grid-sim { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 120px; height: 120px; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 15px; }
+        .cell-sim { background: rgba(255,255,255,0.05); border-radius: 4px; }
+        .cell-active { background: var(--blue) !important; box-shadow: 0 0 15px var(--blue); }
+
+        .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 40px; width: 100%; }
+        .mode-card { background: var(--glass); border: 1px solid var(--border); padding: 30px; border-radius: 24px; cursor: pointer; transition: 0.3s; text-align: center; }
+        .mode-card:hover { border-color: white; transform: translateY(-5px); }
+
+        .mystery-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+        .item-box { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; position: relative; }
+        .item-box h4 { color: var(--gold); margin: 0 0 10px 0; text-transform: uppercase; }
+        .item-box p { font-size: 0.9rem; color: #aaa; line-height: 1.5; }
+        .item-box span { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; opacity: 0.6; }
+
+        .footer-btn { padding: 15px 50px; border: 1px solid white; background: transparent; color: white; border-radius: 50px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .footer-btn:hover { background: white; color: black; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .rtl { direction: rtl; text-align: right !important; }
+    </style>
+</head>
+<body>
+
+    <button class="translate-btn" onclick="toggleLanguage()" id="langBtn">Translate to Arabic</button>
+    <div class="bg-glow"></div>
+
+    <div class="content-wrapper">
+        <h1 class="main-title" id="mainTitle">OMAR'S ACADEMY</h1>
+        <p class="subtitle" id="mainSub">THE ART OF STRATEGIC DOMINATION</p>
+
+        <div class="core-guide" id="coreBox">
+            <h2 style="color: var(--blue);" id="coreTitle">How Ultimate XO Works</h2>
+            <div class="visual-container">
+                <div class="grid-sim">
+                    <div class="cell-sim cell-active"></div><div class="cell-sim"></div><div class="cell-sim"></div>
+                    <div class="cell-sim"></div><div class="cell-sim"></div><div class="cell-sim"></div>
+                    <div class="cell-sim"></div><div class="cell-sim"></div><div class="cell-sim"></div>
+                </div>
+                <div class="guide-text" id="coreText">
+                    <p>Imagine a giant XO board where each square contains a <b>Mini-Grid</b>. To win, you must win 3 Mini-Grids to form a line on the <b>Macro Board</b>.</p>
+                    <p><b>The Twist:</b> You don't choose where to play in the big board. Your opponent's last move in a Mini-Grid <i>sends</i> you to the corresponding Macro square. (e.g., Playing in the top-left of a small grid sends them to the top-left of the big board).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mode-grid">
+            <div class="mode-card" onclick="showMode('mystery')">
+                <span style="font-size: 2rem; color: var(--gold);">🎁</span>
+                <h3 id="mode1">Mystery Mode</h3>
+            </div>
+            <div class="mode-card" onclick="showMode('nomad')">
+                <span style="font-size: 2rem; color: var(--blue);">🔄</span>
+                <h3 id="mode2">Nomad Mode</h3>
+            </div>
+        </div>
+
+        <div id="mystery-panel" class="details-panel">
+            <p id="spawnMsg" style="color: var(--gold); font-weight: bold;">⚠️ Intel: Boxes spawn every 5 moves in random locations.</p>
+            <div class="mystery-items">
+                <div class="item-box"><span>🌌</span><h4 id="item1H">Gravity</h4><p id="item1P">Physics defy! Every mark in the sector floats up and hangs at the very top of the grid.</p></div>
+                <div class="item-box"><span>🔒</span><h4 id="item2H">Lockdown</h4><p id="item2P">Total Freeze. This sector is locked until the next mystery box appears on the board.</p></div>
+                <div class="item-box"><span>🔄</span><h4 id="item3H">Swap</h4><p id="item3P">Tactical Switch. Manually select any two marks on the entire board and swap their places.</p></div>
+                <div class="item-box"><span>🧹</span><h4 id="item4H">Purge</h4><p id="item4P">The Eraser. Wipes every mark out of the current Macro sector, leaving it fresh and empty.</p></div>
+                <div class="item-box"><span>🦠</span><h4 id="item5H">Virus</h4><p id="item5P">Grid Breach! This allows you to steal and claim a Macro square even if it's not finished.</p></div>
+                <div class="item-box"><span>🪤</span><h4 id="item6H">Trap</h4><p id="item6P">Betrayal! If triggered, your placed mark instantly converts into your opponent's symbol.</p></div>
+            </div>
+        </div>
+
+        <div id="nomad-panel" class="details-panel">
+            <h2 style="color: var(--blue);" id="nomadTitle">Nomad Protocols</h2>
+            <ul id="nomadText" style="line-height: 2;">
+                <li>Resource Limit: You only have 3 marks available at any time.</li>
+                <li>Kinetic Movement: Once all 3 are placed, you must pick up an old mark and move it.</li>
+                <li>Endless Strategy: Victory comes from out-maneuvering your opponent's 3 marks.</li>
+            </ul>
+        </div>
+
+        <br><br>
+        <a href="index.html" class="footer-btn" id="backBtn">BACK TO BASE</a>
+    </div>
+
+    <script>
+        let isArabic = false;
+        function showMode(m) {
+            document.querySelectorAll('.details-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(m + '-panel').classList.add('active');
+        }
+
+        function toggleLanguage() {
+            isArabic = !isArabic;
+            const btn = document.getElementById('langBtn');
+            const wrapper = document.querySelector('.content-wrapper');
+            const coreBox = document.getElementById('coreBox');
+            const mysteryPanel = document.getElementById('mystery-panel');
+            const nomadPanel = document.getElementById('nomad-panel');
+
+            if (isArabic) {
+                btn.innerText = "Translate to English";
+                wrapper.classList.add('rtl'); coreBox.classList.add('rtl'); mysteryPanel.classList.add('rtl'); nomadPanel.classList.add('rtl');
+                document.getElementById('mainTitle').innerText = "أكاديمية عمر";
+                document.getElementById('mainSub').innerText = "فن السيطرة الاستراتيجية";
+                document.getElementById('coreTitle').innerText = "إزاي تلعب ألتميت؟";
+                document.getElementById('coreText').innerHTML = "<p>تخيل بورد XO عملاقة، كل مربع فيها عبارة عن <b>جيم XO صغير</b>. عشان تكسب الجيم الكبير، لازم تكسب 3 مربعات صغيرة وتعمل بيهم خط.</p><p><b>اللعبة بتتحكم فيك:</b> إنت مش بتختار تلعب فين في المربعات الكبيرة! حركة خصمك الأخيرة في الجيم الصغير هي اللي <i>بتبعتك</i> للمربع الكبير المقابل ليها. (يعني لو لعب في زاوية المربع الصغير، بيبعتك للزاوية المقابلة في البورد الكبيرة).</p>";
+                document.getElementById('mode1').innerText = "مود الصناديق";
+                document.getElementById('mode2').innerText = "مود النواماد";
+                document.getElementById('spawnMsg').innerText = "⚠️ معلومة: الصناديق بتظهر كل 5 حركات في أماكن عشوائية.";
+                document.getElementById('item1H').innerText = "جرافيتي";
+                document.getElementById('item1P').innerText = "تحدي الجاذبية! كل العلامات اللي في المربع بتطير وتتعلق فوق خالص.";
+                document.getElementById('item2H').innerText = "لوك داون";
+                document.getElementById('item2P').innerText = "تجميد كامل. المربع بيتقفل تماماً لحد ما يظهر صندوق ميستري جديد في أي مكان.";
+                document.getElementById('item3H').innerText = "سواب";
+                document.getElementById('item3P').innerText = "تبديل تكتيكي. اختار أي علامتين على البورد كلها وبدل أماكنهم فوراً.";
+                document.getElementById('item4H').innerText = "بيرج (مسح)";
+                document.getElementById('item4P').innerText = "الممسحة. بتمسح كل اللي في المربع الكبير وترجعه فاضي كأن محدش لعب فيه.";
+                document.getElementById('item5H').innerText = "فيرس";
+                document.getElementById('item5P').innerText = "اختراق! بيسمحلك تسرق وتسيطر على مربع كبير كامل حتى لو لسه مخلصش.";
+                document.getElementById('item6H').innerText = "تراب (فخ)";
+                document.getElementById('item6P').innerText = "الغدر! لو الصندوق طلع فخ، علامتك اللي حطيتها بتتحول لعلامة خصمك فوراً.";
+                document.getElementById('nomadTitle').innerText = "قوانين النواماد";
+                document.getElementById('nomadText').innerHTML = "<li>حد العلامات: معاك 3 علامات بس طول الجيم.</li><li>الحركة المستمرة: لما الـ 3 يخلصوا، لازم تشيل واحدة قديمة وتحركها لمكان جديد.</li><li>ذكاء التحريك: الفوز بييجي من صياعة تحريك علاماتك الـ 3 وتقفل على خصمك.</li>";
+                document.getElementById('backBtn').innerText = "رجوع للمنيو";
+            } else { location.reload(); }
+        }
+    </script>
+</body>
+</html>
